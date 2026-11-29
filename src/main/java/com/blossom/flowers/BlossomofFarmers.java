@@ -260,7 +260,6 @@ public class BlossomofFarmers {
                 output.accept(BEEF_MINCE_NAAN);
                 output.accept(THREE_SLOT_FURNACE_BLOCK_ITEM);
                 output.accept(BUTTER_CHURNER_BLOCK_ITEM);
-                output.accept(BUTTER);
                 output.accept(BUTTERMILK_BOTTLE);
                 output.accept(CORN_SEEDS);
                 output.accept(CORN_COB);
