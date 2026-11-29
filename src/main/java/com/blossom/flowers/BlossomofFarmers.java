@@ -12,7 +12,6 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -75,14 +74,17 @@ public class BlossomofFarmers {
             .alwaysEdible().nutrition(1).saturationModifier(2f).build()));
     public static final DeferredItem<Item> BLOSSOM_ICON = ITEMS.registerSimpleItem("blossom_icon");
 
-    // Creates a creative tab with the id "blossomoffarmers:example_tab" for the example item, that is placed after the combat tab
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("example_tab", () -> CreativeModeTab.builder()
-            .title(Component.translatable("itemGroup.blossomoffarmers")) //The language key for the title of your example item
-            .withTabsBefore(CreativeModeTabs.COMBAT)
-            .icon(() -> EXAMPLE_ITEM.get().getDefaultInstance())
-            .displayItems((parameters, output) -> {
-                output.accept(EXAMPLE_ITEM.get());// Add the example item to the tab. For your own tabs, this method is preferred over the event
-            }).build());
+    public static final DeferredItem<Item> RAW_NAAN = ITEMS.registerSimpleItem("raw_naan");
+    public static final DeferredItem<Item> NAAN = ITEMS.registerSimpleItem("naan", p -> p.food(new FoodProperties.Builder()
+            .nutrition(5)
+            .saturationModifier(0.6f)
+            .build()));
+    public static final DeferredItem<Item> BEEF_MINCE = ITEMS.registerSimpleItem("beef_mince");
+    public static final DeferredItem<Item> BUTTER = ITEMS.registerSimpleItem("butter");
+    public static final DeferredItem<Item> BEEF_MINCE_NAAN = ITEMS.registerSimpleItem("beef_mince_naan", p -> p.food(new FoodProperties.Builder()
+            .nutrition(8)
+            .saturationModifier(0.8f)
+            .build()));
 
     // Dedicated creative tab for all Blossom of Farmer's content
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> BLOSSOM_TAB = CREATIVE_MODE_TABS.register("blossom_of_farmers", () -> CreativeModeTab.builder()
@@ -91,7 +93,11 @@ public class BlossomofFarmers {
             .displayItems((parameters, output) -> {
                 output.accept(EXAMPLE_BLOCK_ITEM);
                 output.accept(EXAMPLE_ITEM);
-                output.accept(THREE_SLOT_FURNACE_BLOCK_ITEM);
+                output.accept(RAW_NAAN);
+                output.accept(NAAN);
+                output.accept(BEEF_MINCE);
+                output.accept(BUTTER);
+                output.accept(BEEF_MINCE_NAAN);
             }).build());
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.

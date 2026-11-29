@@ -95,6 +95,14 @@ public class ThreeSlotFurnaceBlockEntity extends BlockEntity implements MenuProv
     private boolean canProcess(Level level) {
         if (!(level instanceof ServerLevel serverLevel)) return false;
 
+        ItemStack beefMinceRecipeResult = getBeefMinceRecipeResult();
+        if (!beefMinceRecipeResult.isEmpty()) {
+            ItemStack output = items.get(OUTPUT_SLOT);
+            if (output.isEmpty()) return true;
+            return ItemStack.isSameItemSameComponents(output, beefMinceRecipeResult)
+                    && output.getCount() < output.getMaxStackSize();
+        }
+
         for (int slot = 0; slot < INPUT_COUNT; slot++) {
             if (items.get(slot).isEmpty()) return false;
         }
@@ -127,6 +135,21 @@ public class ThreeSlotFurnaceBlockEntity extends BlockEntity implements MenuProv
     private void process(Level level) {
         if (!(level instanceof ServerLevel serverLevel)) return;
 
+        ItemStack beefMinceRecipeResult = getBeefMinceRecipeResult();
+        if (!beefMinceRecipeResult.isEmpty()) {
+            ItemStack output = items.get(OUTPUT_SLOT);
+            if (output.isEmpty()) {
+                items.set(OUTPUT_SLOT, beefMinceRecipeResult.copy());
+            } else {
+                output.grow(1);
+            }
+
+            for (int slot = 0; slot < INPUT_COUNT; slot++) {
+                items.get(slot).shrink(1);
+            }
+            return;
+        }
+
         ItemStack result = getSmeltResult(serverLevel, 0);
         if (result.isEmpty()) return;
 
@@ -140,6 +163,25 @@ public class ThreeSlotFurnaceBlockEntity extends BlockEntity implements MenuProv
         for (int slot = 0; slot < INPUT_COUNT; slot++) {
             items.get(slot).shrink(1);
         }
+    }
+
+    private ItemStack getBeefMinceRecipeResult() {
+        boolean hasRawNaan = false;
+        boolean hasBeefMince = false;
+        boolean hasButter = false;
+
+        for (int slot = 0; slot < INPUT_COUNT; slot++) {
+            ItemStack stack = items.get(slot);
+            if (stack.is(BlossomofFarmers.RAW_NAAN.get())) hasRawNaan = true;
+            else if (stack.is(BlossomofFarmers.BEEF_MINCE.get())) hasBeefMince = true;
+            else if (stack.is(BlossomofFarmers.BUTTER.get())) hasButter = true;
+            else return ItemStack.EMPTY;
+        }
+
+        if (hasRawNaan && hasBeefMince && hasButter) {
+            return new ItemStack(BlossomofFarmers.BEEF_MINCE_NAAN.get());
+        }
+        return ItemStack.EMPTY;
     }
 
     public int getBurnTime() { return burnTime; }

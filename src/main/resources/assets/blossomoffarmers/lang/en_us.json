@@ -13,5 +13,11 @@
 
   "block.blossomoffarmers.three_slot_furnace": "Tandoor",
   "item.blossomoffarmers.three_slot_furnace": "Tandoor",
-  "container.blossomoffarmers.three_slot_furnace": "Tandoor"
+  "container.blossomoffarmers.three_slot_furnace": "Tandoor",
+
+  "item.blossomoffarmers.raw_naan": "Raw Naan",
+  "item.blossomoffarmers.naan": "Naan",
+  "item.blossomoffarmers.beef_mince": "Beef Mince",
+  "item.blossomoffarmers.butter": "Butter",
+  "item.blossomoffarmers.beef_mince_naan": "Beef Mince Naan"
 }
