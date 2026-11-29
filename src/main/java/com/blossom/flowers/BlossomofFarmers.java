@@ -12,10 +12,15 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -69,6 +74,36 @@ public class BlossomofFarmers {
             () -> new MenuType<>(ThreeSlotFurnaceMenu::new, FeatureFlags.VANILLA_SET)
     );
 
+    // Butter Churner block, block entity, and dairy items
+    public static final DeferredBlock<ButterChurnerBlock> BUTTER_CHURNER_BLOCK = BLOCKS.registerBlock(
+            "butter_churner",
+            ButterChurnerBlock::new,
+            properties -> properties.mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD).noOcclusion()
+    );
+    public static final DeferredItem<BlockItem> BUTTER_CHURNER_BLOCK_ITEM = ITEMS.registerSimpleBlockItem(
+            "butter_churner",
+            BUTTER_CHURNER_BLOCK
+    );
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ButterChurnerBlockEntity>> BUTTER_CHURNER_BE = BLOCK_ENTITY_TYPES.register(
+            "butter_churner",
+            () -> new BlockEntityType<>(ButterChurnerBlockEntity::new, BUTTER_CHURNER_BLOCK.get())
+    );
+    public static final DeferredItem<Item> BUTTER = ITEMS.registerSimpleItem(
+            "butter",
+            properties -> properties.food(new FoodProperties.Builder()
+                    .nutrition(3)
+                    .saturationModifier(0.6f)
+                    .build())
+    );
+    public static final DeferredItem<Item> BUTTERMILK_BOTTLE = ITEMS.registerSimpleItem(
+            "buttermilk_bottle",
+            properties -> properties
+                    .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.4f).alwaysEdible().build(), Consumables.DEFAULT_DRINK)
+                    .usingConvertsTo(Items.GLASS_BOTTLE)
+                    .craftRemainder(Items.GLASS_BOTTLE)
+                    .stacksTo(16)
+    );
+
     // Creates a new food item with the id "blossomoffarmers:example_id", nutrition 1 and saturation 2
     public static final DeferredItem<Item> EXAMPLE_ITEM = ITEMS.registerSimpleItem("example_item", p -> p.food(new FoodProperties.Builder()
             .alwaysEdible().nutrition(1).saturationModifier(2f).build()));
@@ -80,11 +115,136 @@ public class BlossomofFarmers {
             .saturationModifier(0.6f)
             .build()));
     public static final DeferredItem<Item> BEEF_MINCE = ITEMS.registerSimpleItem("beef_mince");
-    public static final DeferredItem<Item> BUTTER = ITEMS.registerSimpleItem("butter");
     public static final DeferredItem<Item> BEEF_MINCE_NAAN = ITEMS.registerSimpleItem("beef_mince_naan", p -> p.food(new FoodProperties.Builder()
             .nutrition(8)
             .saturationModifier(0.8f)
             .build()));
+
+    // Crops: Corn, Oats, Barley
+    private static BlockBehaviour.Properties cropProperties(BlockBehaviour.Properties properties) {
+        return properties
+                .mapColor(MapColor.PLANT)
+                .noCollision()
+                .randomTicks()
+                .instabreak()
+                .sound(SoundType.CROP);
+    }
+
+    public static final DeferredBlock<ModCropBlock> CORN_CROP = BLOCKS.registerBlock(
+            "corn_crop",
+            properties -> new ModCropBlock(properties, () -> BlossomofFarmers.CORN_SEEDS.get()),
+            BlossomofFarmers::cropProperties
+    );
+    public static final DeferredBlock<ModCropBlock> OAT_CROP = BLOCKS.registerBlock(
+            "oat_crop",
+            properties -> new ModCropBlock(properties, () -> BlossomofFarmers.OAT_SEEDS.get()),
+            BlossomofFarmers::cropProperties
+    );
+    public static final DeferredBlock<ModCropBlock> BARLEY_CROP = BLOCKS.registerBlock(
+            "barley_crop",
+            properties -> new ModCropBlock(properties, () -> BlossomofFarmers.BARLEY_SEEDS.get()),
+            BlossomofFarmers::cropProperties
+    );
+    public static final DeferredBlock<ModCropBlock> GREEN_CHILI_CROP = BLOCKS.registerBlock(
+            "green_chili_crop",
+            properties -> new ModCropBlock(properties, () -> BlossomofFarmers.GREEN_CHILI_SEEDS.get()),
+            BlossomofFarmers::cropProperties
+    );
+    public static final DeferredBlock<ModCropBlock> BELL_PEPPER_CROP = BLOCKS.registerBlock(
+            "bell_pepper_crop",
+            properties -> new ModCropBlock(properties, () -> BlossomofFarmers.BELL_PEPPER_SEEDS.get()),
+            BlossomofFarmers::cropProperties
+    );
+    public static final DeferredBlock<ModCropBlock> SPINACH_CROP = BLOCKS.registerBlock(
+            "spinach_crop",
+            properties -> new ModCropBlock(properties, () -> BlossomofFarmers.SPINACH_SEEDS.get()),
+            BlossomofFarmers::cropProperties
+    );
+    public static final DeferredBlock<ModCropBlock> FENUGREEK_CROP = BLOCKS.registerBlock(
+            "fenugreek_crop",
+            properties -> new ModCropBlock(properties, () -> BlossomofFarmers.FENUGREEK_SEEDS.get()),
+            BlossomofFarmers::cropProperties
+    );
+    public static final DeferredBlock<ModCropBlock> MUSTARD_CROP = BLOCKS.registerBlock(
+            "mustard_crop",
+            properties -> new ModCropBlock(properties, () -> BlossomofFarmers.MUSTARD_SEEDS.get()),
+            BlossomofFarmers::cropProperties
+    );
+
+    public static final DeferredItem<BlockItem> CORN_SEEDS = ITEMS.registerItem(
+            "corn_seeds",
+            properties -> new BlockItem(CORN_CROP.get(), properties.useItemDescriptionPrefix())
+    );
+    public static final DeferredItem<BlockItem> OAT_SEEDS = ITEMS.registerItem(
+            "oat_seeds",
+            properties -> new BlockItem(OAT_CROP.get(), properties.useItemDescriptionPrefix())
+    );
+    public static final DeferredItem<BlockItem> BARLEY_SEEDS = ITEMS.registerItem(
+            "barley_seeds",
+            properties -> new BlockItem(BARLEY_CROP.get(), properties.useItemDescriptionPrefix())
+    );
+    public static final DeferredItem<BlockItem> GREEN_CHILI_SEEDS = ITEMS.registerItem(
+            "green_chili_seeds",
+            properties -> new BlockItem(GREEN_CHILI_CROP.get(), properties.useItemDescriptionPrefix())
+    );
+    public static final DeferredItem<BlockItem> BELL_PEPPER_SEEDS = ITEMS.registerItem(
+            "bell_pepper_seeds",
+            properties -> new BlockItem(BELL_PEPPER_CROP.get(), properties.useItemDescriptionPrefix())
+    );
+    public static final DeferredItem<BlockItem> SPINACH_SEEDS = ITEMS.registerItem(
+            "spinach_seeds",
+            properties -> new BlockItem(SPINACH_CROP.get(), properties.useItemDescriptionPrefix())
+    );
+    public static final DeferredItem<BlockItem> FENUGREEK_SEEDS = ITEMS.registerItem(
+            "fenugreek_seeds",
+            properties -> new BlockItem(FENUGREEK_CROP.get(), properties.useItemDescriptionPrefix())
+    );
+    public static final DeferredItem<BlockItem> MUSTARD_SEEDS = ITEMS.registerItem(
+            "mustard_seeds",
+            properties -> new BlockItem(MUSTARD_CROP.get(), properties.useItemDescriptionPrefix())
+    );
+
+    public static final DeferredItem<Item> CORN_COB = ITEMS.registerSimpleItem(
+            "corn_cob",
+            properties -> properties.food(new FoodProperties.Builder()
+                    .nutrition(2)
+                    .saturationModifier(0.3f)
+                    .build())
+    );
+    public static final DeferredItem<Item> OATS = ITEMS.registerSimpleItem("oats");
+    public static final DeferredItem<Item> BARLEY = ITEMS.registerSimpleItem("barley");
+    public static final DeferredItem<Item> GREEN_CHILI = ITEMS.registerSimpleItem(
+            "green_chili",
+            properties -> properties.food(new FoodProperties.Builder()
+                    .nutrition(1)
+                    .saturationModifier(0.2f)
+                    .build())
+    );
+    public static final DeferredItem<Item> BELL_PEPPER = ITEMS.registerSimpleItem(
+            "bell_pepper",
+            properties -> properties.food(new FoodProperties.Builder()
+                    .nutrition(3)
+                    .saturationModifier(0.4f)
+                    .build())
+    );
+    public static final DeferredItem<Item> SPINACH = ITEMS.registerSimpleItem(
+            "spinach",
+            properties -> properties.food(new FoodProperties.Builder()
+                    .nutrition(2)
+                    .saturationModifier(0.3f)
+                    .build())
+    );
+    public static final DeferredItem<Item> FENUGREEK = ITEMS.registerSimpleItem("fenugreek");
+    public static final DeferredItem<Item> MUSTARD = ITEMS.registerSimpleItem("mustard");
+
+    // Creates a creative tab with the id "blossomoffarmers:example_tab" for the example item, that is placed after the combat tab
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("example_tab", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.blossomoffarmers")) //The language key for the title of your example item
+            .withTabsBefore(CreativeModeTabs.COMBAT)
+            .icon(() -> EXAMPLE_ITEM.get().getDefaultInstance())
+            .displayItems((parameters, output) -> {
+                output.accept(EXAMPLE_ITEM.get());// Add the example item to the tab. For your own tabs, this method is preferred over the event
+            }).build());
 
     // Dedicated creative tab for all Blossom of Farmer's content
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> BLOSSOM_TAB = CREATIVE_MODE_TABS.register("blossom_of_farmers", () -> CreativeModeTab.builder()
@@ -98,6 +258,26 @@ public class BlossomofFarmers {
                 output.accept(BEEF_MINCE);
                 output.accept(BUTTER);
                 output.accept(BEEF_MINCE_NAAN);
+                output.accept(THREE_SLOT_FURNACE_BLOCK_ITEM);
+                output.accept(BUTTER_CHURNER_BLOCK_ITEM);
+                output.accept(BUTTER);
+                output.accept(BUTTERMILK_BOTTLE);
+                output.accept(CORN_SEEDS);
+                output.accept(CORN_COB);
+                output.accept(OAT_SEEDS);
+                output.accept(OATS);
+                output.accept(BARLEY_SEEDS);
+                output.accept(BARLEY);
+                output.accept(GREEN_CHILI_SEEDS);
+                output.accept(GREEN_CHILI);
+                output.accept(BELL_PEPPER_SEEDS);
+                output.accept(BELL_PEPPER);
+                output.accept(SPINACH_SEEDS);
+                output.accept(SPINACH);
+                output.accept(FENUGREEK_SEEDS);
+                output.accept(FENUGREEK);
+                output.accept(MUSTARD_SEEDS);
+                output.accept(MUSTARD);
             }).build());
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.

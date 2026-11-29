@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "blossomoffarmers:corn_seeds",
+    "blossomoffarmers:oat_seeds",
+    "blossomoffarmers:barley_seeds",
+    "blossomoffarmers:green_chili_seeds",
+    "blossomoffarmers:bell_pepper_seeds",
+    "blossomoffarmers:spinach_seeds",
+    "blossomoffarmers:fenugreek_seeds",
+    "blossomoffarmers:mustard_seeds"
+  ]
+}
