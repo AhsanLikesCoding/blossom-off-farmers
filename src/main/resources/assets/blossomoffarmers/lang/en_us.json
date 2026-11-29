@@ -13,5 +13,36 @@
 
   "block.blossomoffarmers.three_slot_furnace": "Tandoor",
   "item.blossomoffarmers.three_slot_furnace": "Tandoor",
-  "container.blossomoffarmers.three_slot_furnace": "Tandoor"
+  "container.blossomoffarmers.three_slot_furnace": "Tandoor",
+
+  "block.blossomoffarmers.butter_churner": "Butter Churner",
+  "item.blossomoffarmers.butter_churner": "Butter Churner",
+  "item.blossomoffarmers.butter": "Butter",
+  "item.blossomoffarmers.buttermilk_bottle": "Buttermilk Bottle",
+
+  "block.blossomoffarmers.corn_crop": "Corn Crop",
+  "block.blossomoffarmers.oat_crop": "Oat Crop",
+  "block.blossomoffarmers.barley_crop": "Barley Crop",
+  "block.blossomoffarmers.green_chili_crop": "Green Chili Crop",
+  "block.blossomoffarmers.bell_pepper_crop": "Bell Pepper Crop",
+  "block.blossomoffarmers.spinach_crop": "Spinach Crop",
+  "block.blossomoffarmers.fenugreek_crop": "Fenugreek Crop",
+  "block.blossomoffarmers.mustard_crop": "Mustard Crop",
+
+  "item.blossomoffarmers.corn_seeds": "Corn Seeds",
+  "item.blossomoffarmers.corn_cob": "Corn Cob",
+  "item.blossomoffarmers.oat_seeds": "Oat Seeds",
+  "item.blossomoffarmers.oats": "Oats",
+  "item.blossomoffarmers.barley_seeds": "Barley Seeds",
+  "item.blossomoffarmers.barley": "Barley",
+  "item.blossomoffarmers.green_chili_seeds": "Green Chili Seeds",
+  "item.blossomoffarmers.green_chili": "Green Chili",
+  "item.blossomoffarmers.bell_pepper_seeds": "Bell Pepper Seeds",
+  "item.blossomoffarmers.bell_pepper": "Bell Pepper",
+  "item.blossomoffarmers.spinach_seeds": "Spinach Seeds",
+  "item.blossomoffarmers.spinach": "Spinach",
+  "item.blossomoffarmers.fenugreek_seeds": "Fenugreek Seeds",
+  "item.blossomoffarmers.fenugreek": "Fenugreek",
+  "item.blossomoffarmers.mustard_seeds": "Mustard Seeds",
+  "item.blossomoffarmers.mustard": "Mustard"
 }

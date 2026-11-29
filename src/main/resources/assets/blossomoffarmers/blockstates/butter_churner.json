@@ -1,0 +1,98 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "content": "empty"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/butter_churner_empty"
+      }
+    },
+    {
+      "when": {
+        "content": "milk"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/butter_churner_milk"
+      }
+    },
+    {
+      "when": {
+        "content": "buttermilk"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/butter_churner_buttermilk"
+      }
+    },
+    {
+      "when": {
+        "handle_rotation": "0"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/butter_churner_handle_0"
+      }
+    },
+    {
+      "when": {
+        "handle_rotation": "1"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/butter_churner_handle_45"
+      }
+    },
+    {
+      "when": {
+        "handle_rotation": "2"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/butter_churner_handle_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "handle_rotation": "3"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/butter_churner_handle_45",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "handle_rotation": "4"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/butter_churner_handle_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "handle_rotation": "5"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/butter_churner_handle_45",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "handle_rotation": "6"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/butter_churner_handle_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "handle_rotation": "7"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/butter_churner_handle_45",
+        "y": 270
+      }
+    }
+  ]
+}

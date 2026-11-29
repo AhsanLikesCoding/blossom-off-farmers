@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "blossomoffarmers:corn_crop",
+    "blossomoffarmers:oat_crop",
+    "blossomoffarmers:barley_crop",
+    "blossomoffarmers:green_chili_crop",
+    "blossomoffarmers:bell_pepper_crop",
+    "blossomoffarmers:spinach_crop",
+    "blossomoffarmers:fenugreek_crop",
+    "blossomoffarmers:mustard_crop"
+  ]
+}
