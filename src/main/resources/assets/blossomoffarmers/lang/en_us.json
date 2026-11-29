@@ -1,0 +1,17 @@
+{
+  "itemGroup.blossomoffarmers": "Blossom of Farmer's",
+  "block.blossomoffarmers.example_block": "Example Block",
+  "item.blossomoffarmers.example_item": "Example Item",
+
+  "blossomoffarmers.configuration.title": "Blossom of Farmer's Configs",
+  "blossomoffarmers.configuration.section.blossomoffarmers.common.toml": "Blossom of Farmer's Configs",
+  "blossomoffarmers.configuration.section.blossomoffarmers.common.toml.title": "Blossom of Farmer's Configs",
+  "blossomoffarmers.configuration.items": "Item List",
+  "blossomoffarmers.configuration.logDirtBlock": "Log Dirt Block",
+  "blossomoffarmers.configuration.magicNumberIntroduction": "Magic Number Text",
+  "blossomoffarmers.configuration.magicNumber": "Magic Number",
+
+  "block.blossomoffarmers.three_slot_furnace": "Tandoor",
+  "item.blossomoffarmers.three_slot_furnace": "Tandoor",
+  "container.blossomoffarmers.three_slot_furnace": "Tandoor"
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "particle": "blossomoffarmers:block/tandoor_front",
+    "front": "blossomoffarmers:block/tandoor_front",
+    "side": "blossomoffarmers:block/tandoor_side",
+    "top": "blossomoffarmers:block/tandoor_top"
+  }
+}

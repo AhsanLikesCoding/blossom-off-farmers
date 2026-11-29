@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "blossomoffarmers:block/three_slot_furnace"
+  }
+}
