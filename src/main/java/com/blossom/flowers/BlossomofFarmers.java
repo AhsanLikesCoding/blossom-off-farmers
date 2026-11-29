@@ -73,6 +73,7 @@ public class BlossomofFarmers {
     // Creates a new food item with the id "blossomoffarmers:example_id", nutrition 1 and saturation 2
     public static final DeferredItem<Item> EXAMPLE_ITEM = ITEMS.registerSimpleItem("example_item", p -> p.food(new FoodProperties.Builder()
             .alwaysEdible().nutrition(1).saturationModifier(2f).build()));
+    public static final DeferredItem<Item> BLOSSOM_ICON = ITEMS.registerSimpleItem("blossom_icon");
 
     // Creates a creative tab with the id "blossomoffarmers:example_tab" for the example item, that is placed after the combat tab
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("example_tab", () -> CreativeModeTab.builder()
@@ -86,7 +87,7 @@ public class BlossomofFarmers {
     // Dedicated creative tab for all Blossom of Farmer's content
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> BLOSSOM_TAB = CREATIVE_MODE_TABS.register("blossom_of_farmers", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.blossomoffarmers"))
-            .icon(() -> THREE_SLOT_FURNACE_BLOCK_ITEM.get().getDefaultInstance())
+            .icon(() -> BLOSSOM_ICON.get().getDefaultInstance())
             .displayItems((parameters, output) -> {
                 output.accept(EXAMPLE_BLOCK_ITEM);
                 output.accept(EXAMPLE_ITEM);
