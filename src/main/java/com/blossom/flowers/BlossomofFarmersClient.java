@@ -33,5 +33,6 @@ public class BlossomofFarmersClient {
     @SubscribeEvent
     static void registerMenuScreens(RegisterMenuScreensEvent event) {
         event.register(BlossomofFarmers.THREE_SLOT_FURNACE_MENU.get(), ThreeSlotFurnaceScreen::new);
+        event.register(BlossomofFarmers.COOKING_POT_MENU.get(), CookingPotScreen::new);
     }
 }

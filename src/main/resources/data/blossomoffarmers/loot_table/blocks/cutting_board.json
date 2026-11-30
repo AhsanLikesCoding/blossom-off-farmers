@@ -1,0 +1,102 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "blossomoffarmers:cutting_board"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "block": "blossomoffarmers:cutting_board",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "item": "beef"
+                  }
+                }
+              ],
+              "name": "minecraft:beef"
+            },
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "block": "blossomoffarmers:cutting_board",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "item": "pork"
+                  }
+                }
+              ],
+              "name": "minecraft:porkchop"
+            },
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "block": "blossomoffarmers:cutting_board",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "item": "mutton"
+                  }
+                }
+              ],
+              "name": "minecraft:mutton"
+            },
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "block": "blossomoffarmers:cutting_board",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "item": "chicken"
+                  }
+                }
+              ],
+              "name": "minecraft:chicken"
+            },
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "block": "blossomoffarmers:cutting_board",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "item": "rabbit"
+                  }
+                }
+              ],
+              "name": "minecraft:rabbit"
+            }
+          ]
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "blossomoffarmers:blocks/cutting_board"
+}

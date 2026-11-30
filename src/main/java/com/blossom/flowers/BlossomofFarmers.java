@@ -104,6 +104,84 @@ public class BlossomofFarmers {
                     .stacksTo(16)
     );
 
+    // Beef Mincer block, block entity, and mince items
+    public static final DeferredBlock<BeefMincerBlock> BEEF_MINCER_BLOCK = BLOCKS.registerBlock(
+            "beef_mincer",
+            BeefMincerBlock::new,
+            properties -> properties.mapColor(MapColor.METAL).strength(3.0f).sound(SoundType.METAL).noOcclusion()
+    );
+    public static final DeferredItem<BlockItem> BEEF_MINCER_BLOCK_ITEM = ITEMS.registerSimpleBlockItem(
+            "beef_mincer",
+            BEEF_MINCER_BLOCK
+    );
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BeefMincerBlockEntity>> BEEF_MINCER_BE = BLOCK_ENTITY_TYPES.register(
+            "beef_mincer",
+            () -> new BlockEntityType<>(BeefMincerBlockEntity::new, BEEF_MINCER_BLOCK.get())
+    );
+    public static final DeferredItem<Item> MUTTON_MINCE = ITEMS.registerSimpleItem("mutton_mince");
+    public static final DeferredItem<Item> PORK_MINCE = ITEMS.registerSimpleItem("pork_mince");
+
+    // Cutting Board, Kitchen Knife, and Meat Cuts
+    public static final DeferredBlock<CuttingBoardBlock> CUTTING_BOARD_BLOCK = BLOCKS.registerBlock(
+            "cutting_board",
+            CuttingBoardBlock::new,
+            properties -> properties.mapColor(MapColor.WOOD).strength(1.5f).sound(SoundType.WOOD).noOcclusion()
+    );
+    public static final DeferredItem<BlockItem> CUTTING_BOARD_BLOCK_ITEM = ITEMS.registerSimpleBlockItem(
+            "cutting_board",
+            CUTTING_BOARD_BLOCK
+    );
+    public static final DeferredItem<Item> KITCHEN_KNIFE = ITEMS.registerSimpleItem(
+            "kitchen_knife",
+            properties -> properties.durability(250).stacksTo(1)
+    );
+    public static final DeferredItem<Item> BEEF_CUTS = ITEMS.registerSimpleItem(
+            "beef_cuts",
+            properties -> properties.food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.2f).build())
+    );
+    public static final DeferredItem<Item> PORK_CUTS = ITEMS.registerSimpleItem(
+            "pork_cuts",
+            properties -> properties.food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.2f).build())
+    );
+    public static final DeferredItem<Item> MUTTON_CUTS = ITEMS.registerSimpleItem(
+            "mutton_cuts",
+            properties -> properties.food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.2f).build())
+    );
+    public static final DeferredItem<Item> CHICKEN_CUTS = ITEMS.registerSimpleItem(
+            "chicken_cuts",
+            properties -> properties.food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.2f).build())
+    );
+    public static final DeferredItem<Item> RABBIT_CUTS = ITEMS.registerSimpleItem(
+            "rabbit_cuts",
+            properties -> properties.food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.2f).build())
+    );
+
+    // Cooking Pot block, block entity, menu, and soup dish
+    public static final DeferredBlock<CookingPotBlock> COOKING_POT_BLOCK = BLOCKS.registerBlock(
+            "cooking_pot",
+            CookingPotBlock::new,
+            properties -> properties.mapColor(MapColor.METAL).strength(2.5f).sound(SoundType.METAL).noOcclusion()
+    );
+    public static final DeferredItem<BlockItem> COOKING_POT_BLOCK_ITEM = ITEMS.registerSimpleBlockItem(
+            "cooking_pot",
+            COOKING_POT_BLOCK
+    );
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CookingPotBlockEntity>> COOKING_POT_BE = BLOCK_ENTITY_TYPES.register(
+            "cooking_pot",
+            () -> new BlockEntityType<>(CookingPotBlockEntity::new, COOKING_POT_BLOCK.get())
+    );
+    public static final DeferredHolder<MenuType<?>, MenuType<CookingPotMenu>> COOKING_POT_MENU = MENUS.register(
+            "cooking_pot",
+            () -> new MenuType<>(CookingPotMenu::new, FeatureFlags.VANILLA_SET)
+    );
+    public static final DeferredItem<Item> SPINACH_BEEF_SOUP = ITEMS.registerSimpleItem(
+            "spinach_beef_soup",
+            properties -> properties
+                    .food(new FoodProperties.Builder().nutrition(9).saturationModifier(0.8f).build())
+                    .usingConvertsTo(Items.BOWL)
+                    .stacksTo(16)
+    );
+
     // Creates a new food item with the id "blossomoffarmers:example_id", nutrition 1 and saturation 2
     public static final DeferredItem<Item> EXAMPLE_ITEM = ITEMS.registerSimpleItem("example_item", p -> p.food(new FoodProperties.Builder()
             .alwaysEdible().nutrition(1).saturationModifier(2f).build()));
@@ -256,10 +334,22 @@ public class BlossomofFarmers {
                 output.accept(RAW_NAAN);
                 output.accept(NAAN);
                 output.accept(BEEF_MINCE);
+                output.accept(MUTTON_MINCE);
+                output.accept(PORK_MINCE);
                 output.accept(BUTTER);
                 output.accept(BEEF_MINCE_NAAN);
                 output.accept(THREE_SLOT_FURNACE_BLOCK_ITEM);
                 output.accept(BUTTER_CHURNER_BLOCK_ITEM);
+                output.accept(BEEF_MINCER_BLOCK_ITEM);
+                output.accept(CUTTING_BOARD_BLOCK_ITEM);
+                output.accept(COOKING_POT_BLOCK_ITEM);
+                output.accept(KITCHEN_KNIFE);
+                output.accept(SPINACH_BEEF_SOUP);
+                output.accept(BEEF_CUTS);
+                output.accept(PORK_CUTS);
+                output.accept(MUTTON_CUTS);
+                output.accept(CHICKEN_CUTS);
+                output.accept(RABBIT_CUTS);
                 output.accept(BUTTERMILK_BOTTLE);
                 output.accept(CORN_SEEDS);
                 output.accept(CORN_COB);

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:brick",
+    "I": "minecraft:iron_ingot",
+    "S": "minecraft:wooden_shovel"
+  },
+  "pattern": [
+    "B S",
+    "I I",
+    "III"
+  ],
+  "result": {
+    "count": 1,
+    "id": "blossomoffarmers:cooking_pot"
+  }
+}

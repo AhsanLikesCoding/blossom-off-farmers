@@ -1,0 +1,234 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/cutting_board"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/cutting_board",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/cutting_board",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/cutting_board",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "item": "beef"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/cutting_board_beef"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "item": "beef"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/cutting_board_beef",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "item": "beef"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/cutting_board_beef",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "item": "beef"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/cutting_board_beef",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "item": "pork"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/cutting_board_pork"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "item": "pork"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/cutting_board_pork",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "item": "pork"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/cutting_board_pork",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "item": "pork"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/cutting_board_pork",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "item": "mutton"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/cutting_board_mutton"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "item": "mutton"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/cutting_board_mutton",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "item": "mutton"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/cutting_board_mutton",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "item": "mutton"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/cutting_board_mutton",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "item": "chicken"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/cutting_board_chicken"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "item": "chicken"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/cutting_board_chicken",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "item": "chicken"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/cutting_board_chicken",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "item": "chicken"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/cutting_board_chicken",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "item": "rabbit"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/cutting_board_rabbit"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "item": "rabbit"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/cutting_board_rabbit",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "item": "rabbit"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/cutting_board_rabbit",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "item": "rabbit"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/cutting_board_rabbit",
+        "y": 270
+      }
+    }
+  ]
+}

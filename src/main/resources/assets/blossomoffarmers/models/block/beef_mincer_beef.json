@@ -1,0 +1,37 @@
+{
+  "textures": {
+    "particle": "blossomoffarmers:block/beef_mincer_beef",
+    "meat": "blossomoffarmers:block/beef_mincer_beef"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        11,
+        5
+      ],
+      "to": [
+        11,
+        14.5,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#meat"
+        },
+        "south": {
+          "texture": "#meat"
+        },
+        "west": {
+          "texture": "#meat"
+        },
+        "east": {
+          "texture": "#meat"
+        },
+        "up": {
+          "texture": "#meat"
+        }
+      }
+    }
+  ]
+}

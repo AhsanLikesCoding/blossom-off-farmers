@@ -1,0 +1,105 @@
+{
+  "textures": {
+    "particle": "blossomoffarmers:block/beef_mincer_metal",
+    "metal": "blossomoffarmers:block/beef_mincer_metal",
+    "wood": "blossomoffarmers:block/beef_mincer_wood"
+  },
+  "elements": [
+    {
+      "from": [
+        11.5,
+        7.25,
+        7.25
+      ],
+      "to": [
+        13.5,
+        8.75,
+        8.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#metal"
+        },
+        "south": {
+          "texture": "#metal"
+        },
+        "west": {
+          "texture": "#metal"
+        },
+        "east": {
+          "texture": "#metal"
+        },
+        "up": {
+          "texture": "#metal"
+        },
+        "down": {
+          "texture": "#metal"
+        }
+      }
+    },
+    {
+      "from": [
+        12.5,
+        3.5,
+        7.4
+      ],
+      "to": [
+        13.5,
+        8,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#metal"
+        },
+        "south": {
+          "texture": "#metal"
+        },
+        "west": {
+          "texture": "#metal"
+        },
+        "east": {
+          "texture": "#metal"
+        },
+        "up": {
+          "texture": "#metal"
+        },
+        "down": {
+          "texture": "#metal"
+        }
+      }
+    },
+    {
+      "from": [
+        13.5,
+        3.3,
+        7.25
+      ],
+      "to": [
+        15.5,
+        4.8,
+        8.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    }
+  ]
+}

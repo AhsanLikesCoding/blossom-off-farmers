@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "#minecraft:planks",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "SPP",
+    "SPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "blossomoffarmers:cutting_board"
+  }
+}

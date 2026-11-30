@@ -1,0 +1,219 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/beef_mincer_base"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "crank": "0"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/beef_mincer_crank_0"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "crank": "1"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/beef_mincer_crank_1"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "crank": "2"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/beef_mincer_crank_2"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "crank": "3"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/beef_mincer_crank_3"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/beef_mincer_base",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "crank": "0"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/beef_mincer_crank_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "crank": "1"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/beef_mincer_crank_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "crank": "2"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/beef_mincer_crank_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "crank": "3"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/beef_mincer_crank_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/beef_mincer_base",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "crank": "0"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/beef_mincer_crank_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "crank": "1"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/beef_mincer_crank_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "crank": "2"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/beef_mincer_crank_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "crank": "3"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/beef_mincer_crank_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/beef_mincer_base",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "crank": "0"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/beef_mincer_crank_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "crank": "1"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/beef_mincer_crank_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "crank": "2"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/beef_mincer_crank_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "crank": "3"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/beef_mincer_crank_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "meat": "beef"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/beef_mincer_beef"
+      }
+    },
+    {
+      "when": {
+        "meat": "mutton"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/beef_mincer_mutton"
+      }
+    },
+    {
+      "when": {
+        "meat": "pork"
+      },
+      "apply": {
+        "model": "blossomoffarmers:block/beef_mincer_pork"
+      }
+    }
+  ]
+}

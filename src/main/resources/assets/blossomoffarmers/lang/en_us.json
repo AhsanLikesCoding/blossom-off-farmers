@@ -49,6 +49,24 @@
   "item.blossomoffarmers.raw_naan": "Raw Naan",
   "item.blossomoffarmers.naan": "Naan",
   "item.blossomoffarmers.beef_mince": "Beef Mince",
-  "item.blossomoffarmers.butter": "Butter",
-  "item.blossomoffarmers.beef_mince_naan": "Beef Mince Naan"
+  "item.blossomoffarmers.mutton_mince": "Mutton Mince",
+  "item.blossomoffarmers.pork_mince": "Pork Mince",
+  "item.blossomoffarmers.beef_mince_naan": "Beef Mince Naan",
+
+  "block.blossomoffarmers.beef_mincer": "Beef Mincer",
+  "item.blossomoffarmers.beef_mincer": "Beef Mincer",
+
+  "block.blossomoffarmers.cutting_board": "Cutting Board",
+  "item.blossomoffarmers.cutting_board": "Cutting Board",
+  "item.blossomoffarmers.kitchen_knife": "Kitchen Knife",
+  "item.blossomoffarmers.beef_cuts": "Beef Cuts",
+  "item.blossomoffarmers.pork_cuts": "Pork Cuts",
+  "item.blossomoffarmers.mutton_cuts": "Mutton Cuts",
+  "item.blossomoffarmers.chicken_cuts": "Chicken Cuts",
+  "item.blossomoffarmers.rabbit_cuts": "Rabbit Cuts",
+
+  "block.blossomoffarmers.cooking_pot": "Cooking Pot",
+  "item.blossomoffarmers.cooking_pot": "Cooking Pot",
+  "container.blossomoffarmers.cooking_pot": "Cooking Pot",
+  "item.blossomoffarmers.spinach_beef_soup": "Spinach Beef Soup"
 }
