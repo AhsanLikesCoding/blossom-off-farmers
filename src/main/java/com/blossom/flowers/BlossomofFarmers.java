@@ -4,9 +4,11 @@ import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.inventory.MenuType;
@@ -16,6 +18,7 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
@@ -315,6 +318,17 @@ public class BlossomofFarmers {
     public static final DeferredItem<Item> FENUGREEK = ITEMS.registerSimpleItem("fenugreek");
     public static final DeferredItem<Item> MUSTARD = ITEMS.registerSimpleItem("mustard");
 
+    public static final DeferredItem<Item> GOGGLES = ITEMS.registerSimpleItem(
+            "goggles",
+            properties -> properties
+                    .stacksTo(1)
+                    .component(
+                            DataComponents.EQUIPPABLE,
+                            Equippable.builder(EquipmentSlot.HEAD)
+                                    .build()
+                    )
+    );
+
     // Creates a creative tab with the id "blossomoffarmers:example_tab" for the example item, that is placed after the combat tab
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("example_tab", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.blossomoffarmers")) //The language key for the title of your example item
@@ -367,6 +381,7 @@ public class BlossomofFarmers {
                 output.accept(FENUGREEK);
                 output.accept(MUSTARD_SEEDS);
                 output.accept(MUSTARD);
+                output.accept(GOGGLES);
             }).build());
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.
