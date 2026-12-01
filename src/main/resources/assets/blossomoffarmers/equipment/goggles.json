@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "blossomoffarmers:goggles"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "blossomoffarmers:goggles"
+      }
+    ]
+  }
+}

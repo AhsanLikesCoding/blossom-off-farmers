@@ -8,6 +8,8 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.food.FoodProperties;
@@ -19,6 +21,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.equipment.Equippable;
+import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
@@ -325,6 +328,10 @@ public class BlossomofFarmers {
                     .component(
                             DataComponents.EQUIPPABLE,
                             Equippable.builder(EquipmentSlot.HEAD)
+                                    .setAsset(ResourceKey.create(
+                                            EquipmentAssets.ROOT_ID,
+                                            Identifier.fromNamespaceAndPath(MODID, "goggles")
+                                    ))
                                     .build()
                     )
     );
