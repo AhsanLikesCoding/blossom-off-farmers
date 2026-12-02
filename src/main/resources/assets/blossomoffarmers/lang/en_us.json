@@ -71,5 +71,23 @@
   "item.blossomoffarmers.spinach_beef_soup": "Spinach Beef Soup",
 
   "item.blossomoffarmers.goggles": "Farmer's Goggles",
-  "key.blossomoffarmers.zoom_goggles": "Zoom with Goggles"
+  "key.blossomoffarmers.zoom_goggles": "Zoom with Goggles",
+
+  "blossomoffarmers.configuration.goggles": "Goggles",
+  "blossomoffarmers.configuration.goggles.overlayEnabled": "Lens Overlay",
+  "blossomoffarmers.configuration.goggles.overlayEnabled.tooltip": "Shows the goggles lens overlay while zooming.",
+  "blossomoffarmers.configuration.goggles.zoomFovMultiplier": "Zoom Level",
+  "blossomoffarmers.configuration.goggles.zoomFovMultiplier.tooltip": "Controls the default zoom strength. Lower values zoom farther.",
+  "blossomoffarmers.configuration.goggles.transitionSpeed": "Zoom Speed",
+  "blossomoffarmers.configuration.goggles.transitionSpeed.tooltip": "How quickly the goggles fade and zoom smoothly.",
+  "blossomoffarmers.configuration.goggles.overlayOpacity": "Lens Opacity",
+  "blossomoffarmers.configuration.goggles.overlayOpacity.tooltip": "Controls the maximum opacity of the goggles lens overlay.",
+  "blossomoffarmers.configuration.goggles.cameraSmoothing": "Smooth Camera",
+  "blossomoffarmers.configuration.goggles.cameraSmoothing.tooltip": "Uses eased mouse movement while the goggles are zoomed.",
+  "blossomoffarmers.configuration.goggles.cameraSmoothness": "Camera Smoothness",
+  "blossomoffarmers.configuration.goggles.cameraSmoothness.tooltip": "Controls how smoothly the camera follows mouse movement while zoomed.",
+  "blossomoffarmers.configuration.goggles.scrollStep": "Scroll Step",
+  "blossomoffarmers.configuration.goggles.scrollStep.tooltip": "Controls how much each mouse wheel notch changes the zoom level.",
+  "blossomoffarmers.configuration.goggles.minimumZoom": "Minimum Zoom",
+  "blossomoffarmers.configuration.goggles.minimumZoom.tooltip": "The closest possible zoom multiplier."
 }
