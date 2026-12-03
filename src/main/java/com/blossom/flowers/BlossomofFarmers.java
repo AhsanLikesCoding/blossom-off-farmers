@@ -8,8 +8,11 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.food.FoodProperties;
@@ -20,6 +23,8 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.level.block.Block;
@@ -28,6 +33,8 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
@@ -40,6 +47,11 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.attachment.IAttachmentSerializer;
+import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
 @Mod(BlossomofFarmers.MODID)
@@ -56,6 +68,7 @@ public class BlossomofFarmers {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES = DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, MODID);
     public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(BuiltInRegistries.MENU, MODID);
+    public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, MODID);
 
     // Creates a new Block with the id "blossomoffarmers:example_block", combining the namespace and path
     public static final DeferredBlock<Block> EXAMPLE_BLOCK = BLOCKS.registerSimpleBlock("example_block", p -> p.mapColor(MapColor.STONE));
@@ -400,6 +413,7 @@ public class BlossomofFarmers {
         CREATIVE_MODE_TABS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);
         MENUS.register(modEventBus);
+        ATTACHMENT_TYPES.register(modEventBus);
 
         NeoForge.EVENT_BUS.register(this);
         modContainer.registerConfig(ModConfig.Type.LOCAL, Config.SPEC);
@@ -419,5 +433,66 @@ public class BlossomofFarmers {
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) {
         LOGGER.info("HELLO from server starting");
+    }
+
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Float>> THIRST = ATTACHMENT_TYPES.register("thirst", () ->
+            AttachmentType.builder(() -> (float) Config.THIRST_MAXIMUM.getAsDouble())
+                    .serialize(new IAttachmentSerializer<>() {
+                        @Override
+                        public Float read(net.neoforged.neoforge.attachment.IAttachmentHolder holder, ValueInput input) {
+                            return input.getFloatOr("value", (float) Config.THIRST_MAXIMUM.getAsDouble());
+                        }
+
+                        @Override
+                        public boolean write(Float attachment, ValueOutput output) {
+                            output.putFloat("value", attachment);
+                            return true;
+                        }
+                    })
+                    .sync(ByteBufCodecs.FLOAT)
+                    .build());
+
+    @SubscribeEvent
+    public void onPlayerTick(PlayerTickEvent.Post event) {
+        if (!Config.THIRST_ENABLED.get() || !(event.getEntity() instanceof ServerPlayer player)) return;
+        if (player.isCreative() || player.isSpectator()) return;
+
+        float maximum = (float) Config.THIRST_MAXIMUM.getAsDouble();
+        float thirst = Math.max(0.0F, Math.min(maximum, player.getData(THIRST)));
+        float drainPerSecond = (float) Config.THIRST_DRAIN_PER_SECOND.getAsDouble();
+        if (player.isSprinting()) {
+            drainPerSecond += (float) Config.THIRST_SPRINT_DRAIN_PER_SECOND.getAsDouble();
+        }
+
+        float newThirst = Math.max(0.0F, thirst - drainPerSecond / 20.0F);
+        if (newThirst != thirst) {
+            player.setData(THIRST, newThirst);
+            if (player.tickCount % 10 == 0 || newThirst <= 0.0F) {
+                player.syncData(THIRST);
+            }
+        }
+
+        if (newThirst <= 0.0F && player.level() instanceof ServerLevel serverLevel) {
+            int intervalTicks = Math.max(10, (int) (Config.THIRST_DAMAGE_INTERVAL_SECONDS.getAsDouble() * 20.0D));
+            if (player.tickCount % intervalTicks == 0) {
+                player.hurtServer(serverLevel, player.damageSources().dryOut(), (float) Config.THIRST_DAMAGE.getAsDouble());
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public void onDrinkFinished(LivingEntityUseItemEvent.Finish event) {
+        if (!Config.THIRST_ENABLED.get() || !(event.getEntity() instanceof ServerPlayer player)) return;
+
+        if (!event.getItem().is(Items.POTION)) return;
+        PotionContents contents = event.getItem().get(DataComponents.POTION_CONTENTS);
+        if (contents == null || !contents.is(Potions.WATER)) return;
+
+        float maximum = (float) Config.THIRST_MAXIMUM.getAsDouble();
+        float thirst = player.getData(THIRST);
+        float restored = (float) Config.THIRST_WATER_RESTORE.getAsDouble();
+        float newThirst = Math.min(maximum, thirst + restored);
+        player.setData(THIRST, newThirst);
+        player.syncData(THIRST);
     }
 }
