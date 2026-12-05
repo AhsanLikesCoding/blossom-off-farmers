@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:bricks",
+    "C": "minecraft:campfire",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "III",
+    "BCB",
+    "BBB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "blossomoffarmers:stove"
+  }
+}

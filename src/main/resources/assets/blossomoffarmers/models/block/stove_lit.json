@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "top": "blossomoffarmers:block/stove_top_lit",
+    "bottom": "blossomoffarmers:block/stove_bottom",
+    "side": "blossomoffarmers:block/stove_side",
+    "front": "blossomoffarmers:block/stove_front_lit"
+  }
+}

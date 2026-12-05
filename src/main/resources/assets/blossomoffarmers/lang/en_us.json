@@ -70,6 +70,15 @@
   "container.blossomoffarmers.cooking_pot": "Cooking Pot",
   "item.blossomoffarmers.spinach_beef_soup": "Spinach Beef Soup",
 
+  "block.blossomoffarmers.stove": "Stove",
+  "item.blossomoffarmers.stove": "Stove",
+
+  "block.blossomoffarmers.stove": "Stove",
+  "item.blossomoffarmers.stove": "Stove",
+
   "item.blossomoffarmers.goggles": "Farmer's Goggles",
-  "key.blossomoffarmers.zoom_goggles": "Zoom with Goggles"
+  "key.blossomoffarmers.zoom_goggles": "Zoom with Goggles",
+
+  "block.blossomoffarmers.stove": "Stove",
+  "item.blossomoffarmers.stove": "Stove"
 }

@@ -188,6 +188,25 @@ public class BlossomofFarmers {
                     .stacksTo(16)
     );
 
+    // Stove block (cooks items like a campfire and heats the Cooking Pot on top)
+    public static final DeferredBlock<StoveBlock> STOVE_BLOCK = BLOCKS.registerBlock(
+            "stove",
+            StoveBlock::new,
+            properties -> properties
+                    .mapColor(MapColor.COLOR_RED)
+                    .strength(3.0f)
+                    .sound(SoundType.STONE)
+                    .lightLevel(state -> state.getValue(StoveBlock.LIT) ? 13 : 0)
+    );
+    public static final DeferredItem<BlockItem> STOVE_BLOCK_ITEM = ITEMS.registerSimpleBlockItem(
+            "stove",
+            STOVE_BLOCK
+    );
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StoveBlockEntity>> STOVE_BE = BLOCK_ENTITY_TYPES.register(
+            "stove",
+            () -> new BlockEntityType<>(StoveBlockEntity::new, STOVE_BLOCK.get())
+    );
+
     // Creates a new food item with the id "blossomoffarmers:example_id", nutrition 1 and saturation 2
     public static final DeferredItem<Item> EXAMPLE_ITEM = ITEMS.registerSimpleItem("example_item", p -> p.food(new FoodProperties.Builder()
             .alwaysEdible().nutrition(1).saturationModifier(2f).build()));
@@ -364,6 +383,7 @@ public class BlossomofFarmers {
                 output.accept(BEEF_MINCER_BLOCK_ITEM);
                 output.accept(CUTTING_BOARD_BLOCK_ITEM);
                 output.accept(COOKING_POT_BLOCK_ITEM);
+                output.accept(STOVE_BLOCK_ITEM);
                 output.accept(KITCHEN_KNIFE);
                 output.accept(SPINACH_BEEF_SOUP);
                 output.accept(BEEF_CUTS);
